@@ -483,6 +483,11 @@ screenshot on the RTX says nothing about a phone, and "it renders" is not "it lo
   before it goes up.
 - Commit small and often with a plain message saying what changed; one commit per finished milestone
   or task is the norm. During a parallel wave only the orchestrator commits.
+- The git rules are in `docs/GOVERNANCE.md`: the operator's git governance baseline and this
+  repository's settings (plan T17). Its hooks live in `.githooks/` and are switched on once per clone
+  with `git config core.hooksPath .githooks`. They refuse a commit whose message has a non-ASCII byte
+  or a subject over 72 characters, and a push that rewrites history or carries a user-home path, a
+  machine or tailnet name, or a credential. Put detail that does not fit the subject in the body.
 - Commits use the repo-local identity already configured. No AI attribution or co-author trailers.
 - Not tracked: `node_modules/`, `dist/`, `shots/`, `.tmp/`, `test-results/`. The product itself is
   tracked as a copy in `docs/release/`.

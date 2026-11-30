@@ -3,11 +3,11 @@ id: T17-publish
 title: Push to the private remote and prepare GitHub Pages
 status: done
 depends_on: [T16]
-owns: [plans/T17-publish.md, .github/**]
+owns: [plans/T17-publish.md, .github/**, docs/GOVERNANCE.md, .githooks/**]
 reads: [Agents.md, docs/release/**, ../Synthwave_City/.github/workflows/pages.yml]
 budget: 0            # packed bytes added to the shipped file
 executor: orchestrator
-updated: 2026-11-20
+updated: 2026-11-29
 ---
 
 # T17: Push to the private remote and prepare GitHub Pages
@@ -30,8 +30,8 @@ file as `index.html` as soon as Pages can be enabled.
 
 ## 3. Scope
 
-In: the workflow, the remote, the push, the records. Out: making the repository public, the account
-plan, a custom domain.
+In: the workflow, the remote, the push, the records; and, since 2026-11-29, the governance page and
+the git hooks. Out: making the repository public, the account plan, a custom domain.
 
 ## 4. Interfaces
 
@@ -85,6 +85,16 @@ repos/highsierralabs/Synthwave_City_html/pages -f build_type=workflow`, then re-
   the GPU with a canvas and no errors other than a 404 for `/favicon.ico`, which the site does not
   have. The preview server was stopped and `tailscale serve --http=5182 off` run; nothing listens on
   5182 and no mapping names it. Records: Agents.md (Git), a play link in README.md.
+- [x] 2026-11-29 Git governance, on the operator's instruction ("Go-ahead and make the changes to the four repos."). The operator ratified
+  a git governance baseline for every repository (`https://github.com/highsierralabs/Git_Governance`,
+  `BASELINE.md` version 1.0) and chose the repositories where a push publishes as the first to adopt
+  it. Added: `docs/GOVERNANCE.md`, this repository's settings; `.githooks/`, the baseline's hook kit
+  version 1.0, copied unchanged but for `governance.conf` (`publishes=true`, `adopted` set to
+  `b2d52e8`). `owns` and the §14 row gain both paths; Agents.md (Git) points at the page and gives
+  the command that switches the hooks on. Nothing in `src/`, the tools or `docs/release/` changed, so
+  the shipped file is the same bytes. Checks before the commit: `npm run check`,
+  `CHECK OK` (typecheck, `115 passed (115)`, import rules, plans:check); the public-safety scan of the
+  staged tree, 0 findings.
 
 ## 9. Surprises and discoveries
 
@@ -99,6 +109,11 @@ repos/highsierralabs/Synthwave_City_html/pages -f build_type=workflow`, then re-
 - 2026-11-19. **Deploy only while public**, as in the parent: until then every push would fail the
   deploy job.
 - 2026-11-19. **Nothing made public, no plan changed.** Both are the operator's decisions.
+- 2026-11-29. **The git governance baseline binds this repository**, at the operator's word. No id
+  scheme is enforced. The operator kept the subject limit at 72 characters; 21 of the 41 earlier
+  subjects are longer and stay as they are, because history is not rewritten.
+- 2026-11-29. **The hooks are a copy in the repository**, not a download or a submodule: a hook that
+  fetches code when it runs is a way in.
 
 ## 11. Contract change requests
 
@@ -110,3 +125,9 @@ Public and live at `https://highsierralabs.github.io/Synthwave_City_html/` since
 the committed release file unchanged. The tailnet preview is removed. Not verified by me: the site
 on the operator's phone or tablet, Firefox and Safari. The workspace paths noted in M1 went public as
 they were, by the operator's decision.
+
+2026-11-29, git governance: the repository follows the operator's baseline, with its settings in
+`docs/GOVERNANCE.md` and its hooks in `.githooks/`. Not verified by me: the `pre-push` hook on a real
+push from this repository (it was run by hand against the adoption commit, and its refusals were
+exercised in throwaway repositories by the kit's self-test, 33 cases); and the hooks in any other
+clone, where `core.hooksPath` has to be set again.
