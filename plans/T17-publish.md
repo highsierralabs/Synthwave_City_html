@@ -7,7 +7,7 @@ owns: [plans/T17-publish.md, .github/**, docs/GOVERNANCE.md, .githooks/**]
 reads: [Agents.md, docs/release/**, ../Synthwave_City/.github/workflows/pages.yml]
 budget: 0            # packed bytes added to the shipped file
 executor: orchestrator
-updated: 2026-11-29
+updated: 2026-12-01
 ---
 
 # T17: Push to the private remote and prepare GitHub Pages
@@ -95,6 +95,14 @@ repos/highsierralabs/Synthwave_City_html/pages -f build_type=workflow`, then re-
   the shipped file is the same bytes. Checks before the commit: `npm run check`,
   `CHECK OK` (typecheck, `115 passed (115)`, import rules, plans:check); the public-safety scan of the
   staged tree, 0 findings.
+- [x] 2026-12-01 Baseline version 1.1, on the operator's instruction ("Ratified."). The operator
+  ratified version 1.1 of the git governance baseline, which adds rules for parallel work and four
+  settings. `docs/GOVERNANCE.md` names version 1.1 and gains one row, Parallel work: shared tree,
+  which is what Agents.md (Parallel tasks) already describes. The hooks are unchanged, at kit
+  version 1.0. Nothing in `src/`, the tools or `docs/release/` changed, so the shipped file is the
+  same bytes. Checks: `npm run check`, `CHECK OK` (typecheck, `115 passed (115)`, import rules,
+  plans:check). The public-safety scan was not run: it reads a commit, and there is none yet. Not
+  committed.
 
 ## 9. Surprises and discoveries
 
@@ -114,6 +122,10 @@ repos/highsierralabs/Synthwave_City_html/pages -f build_type=workflow`, then re-
   subjects are longer and stay as they are, because history is not rewritten.
 - 2026-11-29. **The hooks are a copy in the repository**, not a download or a submodule: a hook that
   fetches code when it runs is a way in.
+- 2026-12-01. **Parallel work stays in the shared tree.** Version 1.1 of the baseline offers task
+  branches in linked worktrees as a second mode; this repository keeps the default, with tasks kept
+  apart by disjoint `owns` lists (Agents.md, Parallel tasks). Nobody has checked that the build and
+  the tests stay out of a nested `.worktrees/` folder, or how a worktree would get `node_modules/`.
 
 ## 11. Contract change requests
 
@@ -131,3 +143,6 @@ they were, by the operator's decision.
 push from this repository (it was run by hand against the adoption commit, and its refusals were
 exercised in throwaway repositories by the kit's self-test, 33 cases); and the hooks in any other
 clone, where `core.hooksPath` has to be set again.
+
+2026-12-01, baseline version 1.1: the repository follows version 1.1 of the baseline, which adds
+rules for parallel work. Its mode is the shared tree, as before, and `docs/GOVERNANCE.md` says so.
